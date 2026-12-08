@@ -176,7 +176,6 @@
     <div id="grid"></div>
 
     <script>
-        // Core game parameters
         const configs = {
             easy: { rows: 9, cols: 9, mines: 10 },
             medium: { rows: 16, cols: 16, mines: 40 },
@@ -197,7 +196,6 @@
         const newGameBtn = document.getElementById('new-game');
         const themeToggle = document.getElementById('theme-toggle');
 
-        // Theme Toggle Functionality
         themeToggle.addEventListener('change', (e) => {
             if (e.target.checked) {
                 document.documentElement.setAttribute('data-theme', 'dark');
@@ -206,7 +204,6 @@
             }
         });
 
-        // Initialize Game
         function initGame() {
             currentConfig = configs[difficultySelect.value];
             gridEl.style.gridTemplateColumns = `repeat(${currentConfig.cols}, 30px)`;
@@ -249,14 +246,12 @@
                 const r = Math.floor(Math.random() * currentConfig.rows);
                 const c = Math.floor(Math.random() * currentConfig.cols);
 
-                // Ensure it's not a mine, and not within the immediate 3x3 neighborhood of the first click
                 if (!board[r][c].isMine && (Math.abs(r - startRow) > 1 || Math.abs(c - startCol) > 1)) {
                     board[r][c].isMine = true;
                     minesPlaced++;
                 }
             }
 
-            // Calculate neighbors
             for (let r = 0; r < currentConfig.rows; r++) {
                 for (let c = 0; c < currentConfig.cols; c++) {
                     if (!board[r][c].isMine) {
@@ -293,7 +288,6 @@
                 generateMines(row, col);
             }
 
-            // Fast Reveal functionality if already revealed
             if (cell.isRevealed) {
                 fastReveal(row, col);
                 return;
@@ -340,7 +334,6 @@
                 cell.element.textContent = cell.neighborMines;
                 cell.element.classList.add(`c-${cell.neighborMines}`);
             } else {
-                // Cascade reveal
                 for (let dr = -1; dr <= 1; dr++) {
                     for (let dc = -1; dc <= 1; dc++) {
                         const nr = row + dr;
@@ -357,7 +350,6 @@
             }
         }
 
-        // Left-Click Fast Reveal (Chord)
         function fastReveal(row, col) {
             const cell = board[row][col];
             let flagNeighbors = 0;
@@ -391,7 +383,6 @@
             gameOver = true;
             statusEl.textContent = isWin ? 'Won! 🎉' : 'Game Over 💥';
             
-            // Show all mines
             for (let r = 0; r < currentConfig.rows; r++) {
                 for (let c = 0; c < currentConfig.cols; c++) {
                     if (board[r][c].isMine) {
@@ -405,7 +396,6 @@
         newGameBtn.addEventListener('initGame', initGame);
         newGameBtn.onclick = initGame;
 
-        // Start initial game
         initGame();
     </script>
 </body>
